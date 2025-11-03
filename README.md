@@ -1,14 +1,14 @@
-# 🏠 Emlak Fiyat Tahmin Sistemi (Django)
+#  Real Estate Price Prediction System (Django)
 
-Bu proje, makine öğrenmesi modelleriyle konut fiyatlarını tahmin eden bir web uygulamasıdır.  
-Kullanıcı arayüzü Django framework'üyle geliştirilmiş, model eğitimi ise Scikit-learn ve XGBoost kütüphaneleriyle yapılmıştır.
+This project is a web application that predicts housing prices using machine learning models.  
+The user interface is built with the Django framework, and the model is trained using Scikit-learn and XGBoost libraries.
 
-## 🚀 Özellikler
-- Kullanıcının girdiği değişkenlerle (metrekare, oda sayısı, il/ilçe vb.) fiyat tahmini yapar.  
-- Model dosyası `xgboost_model.pkl` olarak projede saklanır.  
-- Basit ve kullanıcı dostu bir Django arayüzüne sahiptir.  
+##  Features
+- Predicts property prices based on user inputs (square meters, room count, city/district, etc.)  
+- The trained model file is stored as `xgboost_model.pkl`.  
+- Simple and user-friendly Django interface.  
 
-## 🧠 Kullanılan Teknolojiler
+## Technologies Used
 - Python  
 - Django  
 - Scikit-learn  
@@ -16,11 +16,13 @@ Kullanıcı arayüzü Django framework'üyle geliştirilmiş, model eğitimi ise
 - Pandas / Numpy  
 - HTML, CSS  
 
-## Çalıştırma Adımları
-1. Gerekli kütüphaneleri yükle:  
+##  How to Run
+1. Install the required dependencies:  
    ```bash
    pip install -r requirements.txt
 
-## Geliştirici Notu
-Bu proje, veri bilimi ve web geliştirme becerilerini birleştirmek amacıyla hazırlanmıştır.  
-Makine öğrenmesi modelinin performansı artırılabilir; yeni verilerle yeniden eğitmeye uygundur.
+##  Developer’s Note
+This project was built to merge data science and web development disciplines, demonstrating how machine learning models can be deployed within a Django web application.  
+It represents an early step toward production-ready ML systems, focusing on clarity, modularity, and scalability.  
+The model can be retrained with updated datasets to improve accuracy and adapt to changing market dynamics.
+
