@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İstanbul İli için Emlak Fiyat Tahmini</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #e4e1e1; /* Arka plan rengi */
+
+        }
+
+        .container {
+            width: 500px;
+            padding: 20px;
+            border: 5px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container h1 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        label, input, select {
+            display: block;
+            margin-bottom: 10px;
+            width: 100%; /* Form elementlerini genişliği %100 yaparak ortala */
+        }
+
+        button {
+            margin-top: 20px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%; /* Buton genişliği %100 yaparak ortala */
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>İstanbul İli için Emlak Fiyat Tahmini</h1>
+        <form method="POST">
+            {% csrf_token %}
+            <label for="ilce">İlçe Seçin:</label>
+            <select name="ilce" id="ilce">
+                {% for ilce in ilceler %}
+                <option value="{{ ilce }}">{{ ilce }}</option>
+                {% endfor %}
+            </select>
+            <label for="mahalle">Mahalle Seçin:</label>
+            <select name="mahalle" id="mahalle">
+                {% for mahalle in mahalleler %}
+                <option value="{{ mahalle }}">{{ mahalle }}</option>
+                {% endfor %}
+            </select>
+            <label for="metrekare">Metrekare:</label>
+            <input type="number" name="metrekare" id="metrekare" min="0" max="500" value="1">
+            <label for="oda_sayisi">Oda Sayısı:</label>
+            <input type="number" name="oda_sayisi" id="oda_sayisi" min="1" value="1">
+            <label for="salon_sayisi">Salon Sayısı:</label>
+            <input type="number" name="salon_sayisi" id="salon_sayisi" min="0" value="0">
+            <label for="banyo_sayisi">Banyo Sayısı:</label>
+            <input type="number" name="banyo_sayisi" id="banyo_sayisi" min="0" value="0">
+            <label for="bina_yasi">Bina Yaşı:</label>
+            <input type="number" name="bina_yasi" id="bina_yasi" min="0" value="0">
+            <label for="daire_kat">Kat:</label>
+            <select name="daire_kat" id="daire_kat">
+                {% for kat in kat %}
+                <option value="{{ kat }}">{{ kat }}</option>
+                {% endfor %}
+            </select>
+            <label for="site_icinde">Site İçerisinde:</label>
+            <input type="radio" name="site_icinde" id="site_icinde_evet" value="Evet">
+            <label for="site_icinde_evet">Evet</label>
+            <input type="radio" name="site_icinde" id="site_icinde_hayir" value="Hayır" checked>
+            <label for="site_icinde_hayir">Hayır</label>
+            <button type="submit">Fiyatı Tahmin Et</button>
+        </form>
+        {% if tahmin_fiyat %}
+        <h2>Fiyat:</h2>
+        <p>Tahmini Fiyat: {{ tahmin_fiyat }} TL</p>
+        {% endif %}
+    </div>
+    
+    <script>
+    document.getElementById('ilce').addEventListener('change', function() {
+        var ilce = this.value;
+        fetch('/get_mahalleler/' + ilce)
+            .then(response => response.json())
+            .then(data => {
+                var select = document.getElementById('mahalle');
+                select.innerHTML = '';
+                data.forEach(function(mahalle) {
+                    var option = document.createElement('option');
+                    option.value = mahalle;
+                    option.textContent = mahalle;
+                    select.appendChild(option);
+                });
+            });
+    });
+
+    // Sayfa yüklendiğinde ilk ilçenin mahallelerini getir
+    var ilce = document.getElementById('ilce').value;
+    fetch('/get_mahalleler/' + ilce)
+        .then(response => response.json())
+        .then(data => {
+            var select = document.getElementById('mahalle');
+            select.innerHTML = '';
+            data.forEach(function(mahalle) {
+                var option = document.createElement('option');
+                option.value = mahalle;
+                option.textContent = mahalle;
+                select.appendChild(option);
+            });
+        });
+    </script>
+</body>
+</html>
