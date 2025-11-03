@@ -1,0 +1,34 @@
+# Python derleme ve cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE / editör ayarları
+.idea/
+.vscode/
+
+# Ortam dosyaları
+.env
+*.env
+
+# Veri tabanı ve geçici dosyalar
+db.sqlite3
+*.sqlite3
+
+# Jupyter / not defterleri
+.ipynb_checkpoints/
+
+# Django / statik derlemeler (eğer üretildi ise)
+staticfiles/
+media/
+
+# Model dosyaları (örn. pkl)
+*.pkl
+*.joblib
+
+# OS dosyaları
+.DS_Store
+
+# Paket kurulum listesi cache’leri
+pip-wheel-metadata/
